@@ -252,13 +252,8 @@ local function FindMapWorkshopID(mapname) -- unused, should make initpostentity 
 end
 --]]
 --FindMapWorkshopID("ap_aerowalk")
+sql.QueryTyped("CREATE TABLE IF NOT EXISTS hotloaded_maps (mapname TEXT, wsid TEXT)")
 local function WriteHotloadedMapToSQL(mapname, wsid) -- map name with ".bsp" by the way
-    local firstoperation = sql.QueryTyped("CREATE TABLE IF NOT EXISTS hotloaded_maps (mapname TEXT, wsid TEXT)")
-    if firstoperation == false then
-        error("first operation failed" .. sql.LastError())
-        return
-    end
-
     local secondoperation = sql.QueryTyped("INSERT INTO hotloaded_maps (mapname, wsid) VALUES (?, ?)", mapname, wsid)
     if secondoperation == false then
         error("second operation failed" .. sql.LastError())
